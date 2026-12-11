@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run unit and HTTP integration tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Run offline gateway simulation CLI
+        run: |
+          python3 -m src.cli --format markdown
+          python3 -m src.cli --format json
